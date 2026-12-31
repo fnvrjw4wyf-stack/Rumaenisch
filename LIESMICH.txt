@@ -1,4 +1,4 @@
-Rumänisch lernen, Version 1.1.0
+Rumänisch lernen, Version 1.4.0
 
 AUF DEN WEBSPACE
 1. ZIP entpacken und alle Dateien in einen eigenen Ordner hochladen, z. B. /rumaenisch/

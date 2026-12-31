@@ -1,5 +1,5 @@
 // Bei jeder neuen Version die Nummer erhöhen, damit das Handy die neuen Dateien lädt.
-const CACHE = 'rumaenisch-1.1.0';
+const CACHE = 'rumaenisch-1.4.0';
 const DATEIEN = ['./', 'index.html', 'daten.js', 'audio.js', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(DATEIEN.map(d => new Request(d, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n.startsWith('rumaenisch-') && n !== CACHE).map(n => caches.delete(n)))).then(() => self.clients.claim())));

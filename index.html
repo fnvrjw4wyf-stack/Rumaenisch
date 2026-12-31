@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Rumänisch lernen</title>
-<meta name="claude:search" content="Vokabeltrainer Rumänisch für deutschsprachige Anfänger. 35 Lektionen, auch für Familie und Polizeidienst, mit rumänischer Sprachausgabe, täglicher Wiederholung nach dem Karteikasten-Prinzip, Nachsprechübungen und einem Modus zum stummen Lernen. Weiße und rote Oberfläche mit Kreuzstich-Muster, das mit jedem gelernten Wort weiterwächst.">
+<meta name="claude:search" content="Vokabeltrainer Rumänisch für deutschsprachige Anfänger. 35 Lektionen, auch für Familie und Polizeidienst, mit rumänischer Sprachausgabe, täglicher Wiederholung nach dem Karteikasten-Prinzip, Nachsprechübungen eigenen Wörtern und einem Modus zum stummen Lernen. Weiße und rote Oberfläche mit Kreuzstich-Muster, das mit jedem gelernten Wort weiterwächst.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Rumänisch">
@@ -58,7 +58,8 @@ nav [aria-current=page]{color:var(--red)}
     <div class="top"><h1>Rumänisch</h1><button class="sw" id="stumm" role="switch" aria-checked="false"><span>Stumm lernen</span><i></i></button></div>
     <svg id="stick" role="img" aria-label="Kreuzstich-Muster, das mit jedem gelernten Wort wächst"></svg>
     <div class="facts"><span><b id="fg">0</b> <span id="fgt"></span></span><span><b id="ft">0</b> <span id="ftt"></span></span></div>
-    <div id="start"><button class="big" id="go"></button><button class="line" id="go2" hidden></button></div>
+    <div id="start"><button class="big" id="go"></button><div id="mehr"></div></div>
+    <p class="soft" id="heuteT" style="margin-top:12px" hidden></p>
     <p class="note" id="stummInfo" hidden>Nichts spielt von selbst ab. Tippe auf den Lautsprecher, wenn du ein Wort hören willst. Hör- und Sprechaufgaben fallen weg.</p>
     <div id="lekt"></div>
   </section>
@@ -99,6 +100,7 @@ input[type=search],textarea{width:100%;border:2px solid var(--line);background:v
   <section id="woerter" hidden>
     <h1>Alle Wörter</h1>
     <input type="search" id="such" placeholder="Rumänisch oder Deutsch" aria-label="Wort suchen" autocomplete="off" autocapitalize="off">
+    <button class="line" id="plus">Eigenes Wort hinzufügen</button>
     <div class="chips" id="flt"></div><p class="soft" id="suchN"></p><ul class="wl" id="wl"></ul>
   </section>
 <style>
@@ -113,19 +115,24 @@ input[type=search],textarea{width:100%;border:2px solid var(--line);background:v
     <p>Rumänisch wird fast so gesprochen, wie man es schreibt. Nur diese Buchstaben sind anders. Die rote Lautschrift unter jedem Wort zeigt es dir: <b>GROSS</b> ist betont.</p>
     <div class="reg" id="reg"></div>
     <h2>So lernst du</h2>
+    <p style="margin-bottom:10px">Bei Fragen mit vier Antworten siehst du die Möglichkeiten erst, wenn du auf den Bildschirm tippst. Sag dir die Antwort vorher im Kopf vor.</p>
     <p>Lerne lieber jeden Tag zehn Minuten als einmal pro Woche eine Stunde. Jedes Wort hat sechs Stufen. Richtig heißt eine Stufe weiter und eine längere Pause bis zur nächsten Wiederholung. Falsch heißt, es kommt morgen wieder.</p>
+    <p style="margin-top:10px">Zwischendurch übst du mit „Wörter von heute“ oder „Alle gelernten Wörter“, so oft du willst. Dabei kommt jedes Wort dran. Wörter, die du öfter falsch hattest, kommen zusätzlich vor, bis sie sitzen. Du findest sie unter „Wörter“ mit dem Filter „Schwierige“.</p>
+    <h2>Eigene Wörter</h2>
+    <p>Unter „Wörter“ kannst du eigene Wörter und Sätze hinzufügen. Sie kommen beim Lernen zuerst dran und laufen danach in allen Übungen mit. Den Ton spricht die rumänische Stimme deines Geräts. Fehlt sie, kannst du sie beim iPhone in den Einstellungen unter „Bedienungshilfen“ bei den gesprochenen Inhalten laden.</p>
     <h2>Im Dienst nachschlagen</h2>
     <p>Unter „Wörter“ findest du mit dem Filter „Polizei“ alle Sätze für den Einsatz. Tippe auf einen Satz, um ihn groß zu zeigen oder vorzuspielen. Das geht auch offline. Für eine förmliche Vernehmung oder Rechtsbelehrung ist die App nicht gedacht, dafür brauchst du einen Dolmetscher.</p>
     <h2>Einstellungen</h2>
     <p class="soft" style="margin:8px 0">Neue Wörter pro Runde</p>
     <div class="two" style="grid-template-columns:repeat(3,1fr);margin-top:0" id="proR"></div>
     <h2>Fortschritt sichern</h2>
-    <p class="soft">Dein Fortschritt liegt nur auf diesem Gerät. Kopiere den Code zum Beispiel in deine Notizen. Damit kannst du ihn später oder auf einem anderen Gerät wieder einspielen.</p>
+    <p class="soft">Dein Fortschritt und deine eigenen Wörter liegen nur auf diesem Gerät. Kopiere den Code zum Beispiel in deine Notizen. Damit kannst du ihn später oder auf einem anderen Gerät wieder einspielen.</p>
     <button class="line" id="sich">Sicherungscode kopieren</button>
     <textarea id="code" rows="3" placeholder="Sicherungscode hier einfügen" aria-label="Sicherungscode" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea>
     <button class="line" id="ein">Code einspielen</button>
     <p class="soft" id="sichT" aria-live="polite" style="margin-top:8px"></p>
     <h2>Neu beginnen</h2>
+    <p class="soft">Deine eigenen Wörter bleiben dabei erhalten.</p>
     <button class="line" id="reset">Fortschritt löschen</button>
     <p class="soft" style="margin-top:26px">Version <span id="ver"></span>. Die Stimme ist computererzeugt (Piper, Stimme „Mihai“).</p>
   </section>
@@ -141,6 +148,8 @@ input[type=search],textarea{width:100%;border:2px solid var(--line);background:v
 #inh .fr{font-weight:700;color:var(--soft)}
 .opt{display:grid;gap:10px}
 .opt button{border:2px solid var(--line);border-radius:16px;padding:13px 16px;text-align:left;font-size:18px;font-weight:600;line-height:1.3}
+.wahl{position:relative}.wahl.zu .opt{visibility:hidden}
+.deck{position:absolute;inset:0;width:100%;border:2px dashed var(--line);border-radius:16px;color:var(--soft);padding:16px;text-align:center}.deck b{display:block;color:var(--ink);font-size:20px}
 .opt .r{border-color:var(--ok);background:var(--okbg)}.opt .w{border-color:var(--red);background:var(--tint)}.opt button:disabled{cursor:default}
 #fuss{position:sticky;bottom:0;background:var(--bg);padding:12px 0 calc(8px + env(safe-area-inset-bottom,0px))}
 .fb{font-weight:700;margin-bottom:10px;line-height:1.35}.fb.g{color:var(--ok)}.fb.b{color:var(--red)}
@@ -154,6 +163,25 @@ input[type=search],textarea{width:100%;border:2px solid var(--line);background:v
 #gross .x{width:44px;padding:0;display:grid;place-items:center}
 #gross div.m{margin:auto;text-align:center;max-width:900px}#gross .ro{font-size:clamp(40px,12vw,84px)}
 </style>
+<style>
+#edit{position:fixed;inset:0;z-index:30;background:var(--bg);overflow:auto;padding:max(8px,env(safe-area-inset-top,0px)) 18px calc(24px + env(safe-area-inset-bottom,0px))}
+#edit form{max-width:644px;margin:0 auto}#edit .x{width:44px;padding:0;display:grid;place-items:center;margin-left:-10px}
+#edit label{display:block;font-weight:700;margin-top:18px}#edit input{width:100%;border:2px solid var(--line);background:var(--bg);border-radius:14px;padding:12px 14px;font-size:18px;margin-top:6px}
+#edit .bu{display:flex;gap:8px;margin-top:8px}#edit .bu button{flex:1;border:2px solid var(--line);border-radius:12px;font-size:20px;font-weight:700;padding:4px 0}
+#edit .big{margin-top:22px}#edit .line{margin-top:10px}#edT{min-height:24px;margin-top:12px;font-weight:700}
+</style>
+<div id="edit" role="dialog" aria-modal="true" aria-labelledby="edH" hidden><form id="edF" novalidate>
+  <button type="button" class="x" id="edX" aria-label="Schließen"></button>
+  <h1 id="edH"></h1>
+  <label for="edRo">Rumänisch</label><input id="edRo" lang="ro" maxlength="120" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+  <div class="bu" id="edB" aria-label="Rumänische Buchstaben einfügen"></div>
+  <label for="edDe">Deutsch</label><input id="edDe" maxlength="120" autocomplete="off" autocapitalize="off">
+  <label for="edN">Merkhilfe (freiwillig)</label><input id="edN" maxlength="200" autocomplete="off" placeholder="Eselsbrücke oder Aussprache">
+  <p id="edT" aria-live="polite"></p>
+  <button class="big" style="margin-top:8px">Speichern</button>
+  <button type="button" class="line" id="edW">Speichern und nächstes eingeben</button>
+  <button type="button" class="line" id="edL">Wort löschen</button>
+</form></div>
 <div id="gross" role="dialog" aria-modal="true" aria-label="Groß zeigen" hidden></div>
 <div id="ueb" role="dialog" aria-modal="true" aria-label="Übung" hidden><div class="kopf"><button class="x" id="zu" aria-label="Schließen"></button><div class="bar"><i id="bar"></i></div></div><div id="inh"></div></div>
 
@@ -161,7 +189,7 @@ input[type=search],textarea{width:100%;border:2px solid var(--line);background:v
 <script src="audio.js" async></script>
 <script>
 {
-const VERSION='1.1.0';
+const VERSION='1.4.0';
 const $=i=>document.getElementById(i), esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const I={
@@ -175,36 +203,56 @@ const I={
 const ic=n=>'<svg class="i" viewBox="0 0 24 24" aria-hidden="true">'+I[n]+'</svg>';
 
 /* Wörter: Die Kennung besteht aus Rumänisch + Deutsch und bleibt bei späteren Versionen gültig. */
-const W=[];LEKTIONEN.forEach((l,li)=>l.w.forEach(([ro,lt,de,n])=>W.push({id:ro+'|'+de,ro,lt,de,n,li})));
-const byId=new Map(W.map(w=>[w.id,w]));
+const FEST=[];LEKTIONEN.forEach((l,li)=>l.w.forEach(([ro,lt,de,n])=>FEST.push({id:ro+'|'+de,ro,lt,de,n,li})));
+/* Eigene Wörter bilden die letzte Lektion, stehen beim Lernen aber vorne. Kennung: e:… bleibt beim Bearbeiten gleich. */
+const EI=LEKTIONEN.push({t:'Eigene Wörter',s:'Von dir hinzugefügt',tip:'Hier sammelst du Wörter, die dir im Alltag begegnen. Tippe auf ein Wort, um es zu bearbeiten.',w:[]})-1;
+const W=[],byId=new Map();
+function aufbau(){const e=S.e.map(x=>({id:x.id,ro:x.ro,lt:'',de:x.de,n:x.n,li:EI,eigen:true}));LEKTIONEN[EI].w=e;W.length=0;W.push(...e,...FEST);byId.clear();W.forEach(w=>byId.set(w.id,w));spQ=[]}
 
 /* Speicher */
 const KEY='rumaenisch-v1';
-const leer=()=>({b:{},stumm:false,pro:5,serie:0,zuletzt:0});
-let S=leer();
+/* e: eigene Wörter; b: Wort -> [Stufe, fällig am, gelernt am]; f: Wort -> Schwierigkeit (falsch +2, richtig -1); g: im laufenden Durchgang schon geübt */
+const leer=()=>({e:[],b:{},f:{},g:[],stumm:false,pro:5,serie:0,zuletzt:0});
+let S=leer(),spQ=[];
 const pruef=o=>{const r=leer();if(!o||typeof o!=='object')return r;
- for(const k in o.b||{}){const v=o.b[k];if(Array.isArray(v)&&v[0]>=1&&v[0]<=6&&Number.isFinite(v[1]))r.b[k]=[v[0]|0,v[1]|0]}
+ for(const k in o.b||{}){const v=o.b[k];if(Array.isArray(v)&&v[0]>=1&&v[0]<=6&&Number.isFinite(v[1]))r.b[k]=[v[0]|0,v[1]|0,...(Number.isFinite(v[2])?[v[2]|0]:[])]}
+ const txt=(x,n)=>typeof x==='string'?x.trim().slice(0,n):'',da=new Set();
+ if(Array.isArray(o.e))for(const x of o.e){const id=txt(x?.id,60),ro=txt(x?.ro,120),de=txt(x?.de,120);if(/^e:/.test(id)&&ro&&de&&!da.has(id)){da.add(id);r.e.push({id,ro,de,n:txt(x.n,200)})}}
+ for(const k in o.f||{}){const v=o.f[k]|0;if(v>0)r.f[k]=Math.min(8,v)}
+ if(Array.isArray(o.g))r.g=o.g.filter(x=>typeof x==='string');
  r.stumm=!!o.stumm;if([3,5,8].includes(o.pro))r.pro=o.pro;r.serie=o.serie|0;r.zuletzt=o.zuletzt|0;return r};
 try{S=pruef(JSON.parse(localStorage.getItem(KEY)))}catch(e){}
+aufbau();
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const tag=()=>{const d=new Date();return Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
 const PAUSE=[0,1,2,4,9,20,45];
 const stufe=w=>S.b[w.id]?.[0]||0;
 const faellig=()=>W.filter(w=>S.b[w.id]&&S.b[w.id][1]<=tag()).sort((a,b)=>S.b[a.id][1]-S.b[b.id][1]);
 const neu=li=>W.filter(w=>!S.b[w.id]&&(li==null||w.li===li));
+const schwer=w=>S.f[w.id]||0;
+/* Wörter aus älteren Versionen haben noch kein Lerndatum: Stufe 1 und morgen fällig heißt heute gelernt. */
+const heuteGelernt=()=>W.filter(w=>{const v=S.b[w.id];return v&&(v[2]===tag()||v[2]==null&&v[0]===1&&v[1]===tag()+1)});
+const offen=()=>{const g=new Set(S.g);return W.filter(w=>stufe(w)&&!g.has(w.id))};
 const serie=()=>S.zuletzt>=tag()-1?S.serie:0;
 function heute(){const t=tag();if(S.zuletzt!==t){S.serie=S.zuletzt===t-1?S.serie+1:1;S.zuletzt=t}}
 
 /* Ton */
 const A=new Audio();A.preload='auto';let urls={},tonNr=0;
+/* Eigene Wörter: vorhandene Aufnahme, sonst die rumänische Stimme des Geräts */
+const eingebaut=ro=>window.TON?.[ro]||window.TON?.[ro.toLowerCase()];
+const stimme=()=>window.speechSynthesis?.getVoices().filter(v=>/^ro([-_]|$)/i.test(v.lang)).sort((a,b)=>b.localService-a.localService)[0];
+window.speechSynthesis?.getVoices();
+const hatTon=w=>!w.eigen||!!eingebaut(w.ro)||!!stimme();
+function sprich(ro,slow){ruhe();const v=stimme(),nr=tonNr;if(!v)return Promise.resolve(false);
+ return new Promise(ok=>{const u=new SpeechSynthesisUtterance(ro);u.voice=v;u.lang=v.lang;u.rate=slow?.55:.9;u.onend=()=>ok(nr===tonNr);u.onerror=()=>ok(false);sprich.u=u;speechSynthesis.speak(u)})}
 function play(ro,slow){
- const b=window.TON?.[ro];if(!b)return Promise.resolve(false);
+ const b=eingebaut(ro);if(!b)return sprich(ro,slow);ruhe();
  if(!urls[ro]){const s=atob(b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);urls[ro]=URL.createObjectURL(new Blob([u],{type:'audio/mpeg'}))}
  return abspielen(urls[ro],slow?.65:1)}
 function abspielen(u,r=1){const nr=++tonNr;return new Promise(ok=>{A.onended=()=>ok(nr===tonNr);A.onerror=()=>ok(false);A.pause();A.src=u;A.preservesPitch=A.webkitPreservesPitch=true;A.defaultPlaybackRate=A.playbackRate=r;const p=A.play();if(p)p.catch(()=>ok(false))})}
-const ruhe=()=>{tonNr++;A.pause()};
+const ruhe=()=>{tonNr++;A.pause();window.speechSynthesis?.cancel()};
 const auto=ro=>{if(!S.stumm)play(ro)};
-const tonKnopf=w=>`<button data-ton="${esc(w.ro)}">${ic('ton')}Anhören</button><button data-ton="${esc(w.ro)}" data-slow="1">${ic('slow')}Langsam</button>`;
+const tonKnopf=w=>!hatTon(w)?'<p class="soft">Für dieses eigene Wort hat dein Gerät keine rumänische Stimme.</p>':`<button data-ton="${esc(w.ro)}">${ic('ton')}Anhören</button><button data-ton="${esc(w.ro)}" data-slow="1">${ic('slow')}Langsam</button>`;
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ton]');if(b)play(b.dataset.ton,!!b.dataset.slow)});
 
 /* Kreuzstich: Rautenband, ein Kreuz nach dem anderen */
@@ -221,29 +269,34 @@ function start(){
  const g=W.filter(stufe).length,f=faellig(),n=neu(),s=serie();
  stick();$('fg').textContent=g;$('fgt').textContent=`von ${W.length} Wörtern gelernt`;$('ft').textContent=s;$('ftt').textContent=s===1?'Tag in Folge':'Tage in Folge';
  $('stumm').setAttribute('aria-checked',S.stumm);$('stummInfo').hidden=!S.stumm;
- const a=$('go'),b=$('go2'),nn=Math.min(S.pro,n.length?neu(n[0].li).length:0);b.hidden=true;a.disabled=false;
- const neuT=`${nn} ${nn===1?'neues Wort':'neue Wörter'} lernen`;
- if(f.length){a.textContent=`${f.length} ${wort(f.length)} wiederholen`;a.onclick=wieder;if(n.length){b.hidden=false;b.textContent=neuT;b.onclick=()=>neuRunde()}}
- else if(n.length){a.textContent=g?neuT:'Los geht’s mit den ersten Wörtern';a.onclick=()=>neuRunde()}
- else{a.textContent='Alles wiederholt für heute';a.disabled=true}
- $('lekt').innerHTML=LEKTIONEN.map((l,i)=>{const k=l.w.length-neu(i).length;return`<button data-l="${i}" class="${k===l.w.length?'done':''}"><span class="n">${i+1}</span><span><b>${esc(l.t)}</b><small>${esc(l.s)}</small></span><span class="p">${k} / ${l.w.length}</span></button>`}).join('')}
+ const h=heuteGelernt(),nn=Math.min(S.pro,n.length?neu(n[0].li).length:0),o=offen().length,k=[];
+ if(f.length)k.push([`${f.length} ${wort(f.length)} wiederholen`,wieder]);
+ if(h.length)k.push([`${h.length} ${wort(h.length)} von heute üben`,heuteUeben]);
+ if(nn)k.push([g?`${nn} ${nn===1?'neues Wort':'neue Wörter'} lernen`:'Los geht’s mit den ersten Wörtern',()=>neuRunde()]);
+ if(g)k.push([`Alle ${g} gelernten Wörter üben`+(S.g.length&&o&&o<g?` (noch ${o})`:''),alleUeben]);
+ $('go').textContent=k[0][0];$('go').onclick=k[0][1];
+ $('mehr').innerHTML=k.slice(1).map((x,i)=>`<button class="line" data-m="${i+1}">${esc(x[0])}</button>`).join('');
+ $('mehr').onclick=e=>{const b=e.target.closest('[data-m]');if(b)k[+b.dataset.m][1]()};
+ $('heuteT').hidden=!h.length;$('heuteT').textContent=`Heute hast du ${h.length} ${h.length===1?'neues Wort':'neue Wörter'} gelernt. ${h.length>=10?'Das reicht für heute. Übe lieber diese noch ein paar Mal.':'Übe sie über den Tag verteilt, das festigt sie.'}`;
+ $('lekt').innerHTML=[[LEKTIONEN[EI],EI],...LEKTIONEN.slice(0,EI).map((l,i)=>[l,i])].map(([l,i])=>{const k=l.w.length-neu(i).length;return`<button data-l="${i}" class="${k&&k===l.w.length?'done':''}"><span class="n">${i===EI?'+':i+1}</span><span><b>${esc(l.t)}</b><small>${esc(l.s)}</small></span><span class="p">${l.w.length?`${k} / ${l.w.length}`:''}</span></button>`}).join('')}
 $('lekt').onclick=e=>{const b=e.target.closest('[data-l]');if(b)lektion(+b.dataset.l)};
 $('stumm').onclick=()=>{S.stumm=!S.stumm;save();ruhe();start();navi()};
 
 const stufen=w=>`<span class="st" role="img" aria-label="Stufe ${stufe(w)} von 6">${[1,2,3,4,5,6].map(k=>`<i class="${k<=stufe(w)?'f':''}"></i>`).join('')}</span>`;
-const zeile=w=>`<li><button class="sp" data-ton="${esc(w.ro)}" aria-label="${esc(w.ro)} anhören">${ic('ton')}</button><button class="zg" data-zeig="${esc(w.id)}" aria-label="${esc(w.ro)} groß zeigen"><b lang="ro">${esc(w.ro)}</b><small class="h">${esc(w.lt)}</small><small style="color:var(--ink);font-size:16px">${esc(w.de)}</small></button>${stufen(w)}</li>`;
+const zeile=w=>`<li><button class="sp" ${hatTon(w)?'':'style="visibility:hidden"'} data-ton="${esc(w.ro)}" aria-label="${esc(w.ro)} anhören">${ic('ton')}</button><button class="zg" data-zeig="${esc(w.id)}" aria-label="${esc(w.ro)} groß zeigen"><b lang="ro">${esc(w.ro)}</b><small class="h">${esc(w.lt)}</small><small style="color:var(--ink);font-size:16px">${esc(w.de)}</small></button>${stufen(w)}</li>`;
 
 /* Übungsfenster */
 let run=0;
-const auf=()=>{run++;$('ueb').hidden=false;$('nav').hidden=true;$('ueb').scrollTop=0};
+const auf=()=>{run++;delete $('inh').dataset.l;$('ueb').hidden=false;$('nav').hidden=true;$('ueb').scrollTop=0};
 function zu(){run++;ruhe();$('ueb').hidden=true;$('nav').hidden=false;start();if(!$('woerter').hidden)suche()}
 $('zu').innerHTML=ic('x');$('zu').onclick=zu;
-document.addEventListener('keydown',e=>{if(!$('gross').hidden){if(e.key==='Escape')grossZu();return}if($('ueb').hidden)return;if(e.key==='Escape')zu();const n='1234'.indexOf(e.key);if(n>=0&&e.key)document.querySelectorAll('.opt button')[n]?.click()});
+document.addEventListener('keydown',e=>{if(!$('edit').hidden){if(e.key==='Escape')edZu();return}if(!$('gross').hidden){if(e.key==='Escape')grossZu();return}if($('ueb').hidden)return;if(e.key==='Escape')zu();const n='1234'.indexOf(e.key);if(n>=0&&e.key&&!document.querySelector('.wahl.zu'))document.querySelectorAll('.opt button')[n]?.click()});
 
-function lektion(i){auf();$('bar').parentNode.style.visibility='hidden';const l=LEKTIONEN[i],ws=W.filter(w=>w.li===i),n=neu(i).length,g=ws.length-n;
+function lektion(i){if(i===EI&&!LEKTIONEN[EI].w.length)return bearbeiten();auf();$('inh').dataset.l=i;$('bar').parentNode.style.visibility='hidden';const l=LEKTIONEN[i],ws=W.filter(w=>w.li===i),n=neu(i).length,g=ws.length-n;
  $('inh').innerHTML=`<h1>${esc(l.t)}</h1><p class="soft" style="margin-top:6px">${esc(l.s)}</p><p class="tipp">${esc(l.tip)}</p><ul class="wl">${ws.map(zeile).join('')}</ul>
+ ${i===EI?'<button class="line" id="lp" style="margin-top:14px">Eigenes Wort hinzufügen</button>':''}
  <div id="fuss">${n?`<button class="big" id="ln">${Math.min(S.pro,n)} ${Math.min(S.pro,n)===1?'neues Wort':'neue Wörter'} lernen</button>`:''}${g>=2?`<button class="line" id="lu" style="margin-top:8px">${g} gelernte Wörter üben</button>`:''}</div>`;
- if(n)$('ln').onclick=()=>neuRunde(i);if(g>=2)$('lu').onclick=()=>freiUeben(ws.filter(stufe))}
+ if(i===EI)$('lp').onclick=()=>bearbeiten();if(n)$('ln').onclick=()=>neuRunde(i);if(g>=2)$('lu').onclick=()=>freiUeben(ws.filter(stufe))}
 
 /* Runden. Aufgaben: i=Vorstellen, r=RO nach DE, h=nur hören, d=DE nach RO, b=zusammensetzen */
 function neuRunde(li){if(li==null)li=neu()[0].li;const ws=neu(li).slice(0,S.pro);
@@ -252,26 +305,50 @@ function neuRunde(li){if(li==null)li=neu()[0].li;const ws=neu(li).slice(0,S.pro)
  runde(q,'neu')}
 function aufgabe(w){const s=stufe(w);if(s<=1)return S.stumm||Math.random()<.5?'r':'h';if(s===2)return'd';return Math.random()<.65?'b':(S.stumm?'d':mix(['d','h'])[0])}
 function wieder(){runde(mix(faellig().slice(0,20)).map(w=>({w,a:aufgabe(w),ende:true})),'wdh')}
-function freiUeben(ws){runde(mix(ws).slice(0,20).map(w=>({w,a:mix(S.stumm?['r','d','b']:['r','h','d','b'])[0]})),'frei')}
+function freiUeben(ws){runde(planen(ws,1),'frei')}
+
+/* Freies Üben: jedes Wort kommt vor, schwierige bekommen zusätzliche Aufgaben mit Abstand */
+const ARTEN=()=>mix(S.stumm?['r','d','b']:['r','h','d','b']);
+function planen(ws,min){const q=mix(ws).map(w=>({w,a:ARTEN()[0]}));
+ const extra=ws.flatMap(w=>Array(min-1+(schwer(w)>=4?2:schwer(w)>0?1:0)).fill(w));
+ for(const w of mix(extra)){const da=q.map((t,i)=>t.w===w?i:-1).filter(i=>i>=0),frei=[];
+  for(let i=0;i<=q.length;i++){const ab=Math.min(...da.map(j=>i<=j?j-i:i-j-1));if(ab>=2)frei.push(i)}
+  const letzte=q.filter(t=>t.w===w).map(t=>t.a);q.splice(frei.length?frei[Math.random()*frei.length|0]:q.length,0,{w,a:ARTEN().find(x=>!letzte.includes(x))||'d'})}
+ return q}
+function heuteUeben(){const ws=heuteGelernt();runde(planen(ws,ws.length<=10?2:1),'heute')}
+function alleUeben(){let o=offen();if(!o.length){S.g=[];save();o=offen()}
+ const teil=mix(o).slice(0,15),dabei=new Set(teil);
+ const dazu=mix(W.filter(w=>stufe(w)&&schwer(w)&&!dabei.has(w))).sort((a,b)=>schwer(b)-schwer(a)).slice(0,5);
+ runde(planen([...teil,...dazu],1),'alle')}
 
 function runde(q,art){auf();$('bar').parentNode.style.visibility='';const ich=run,ges=q.length;let fertig=0;const falsch=new Set();
  const weiter=()=>{if(ich!==run)return;ruhe();$('bar').style.width=100*fertig/(fertig+q.length)+'%';$('ueb').scrollTop=0;if(!q.length)return ende();zeig(q.shift())};
  const antwort=(t,gut)=>{const w=t.w;fertig++;
   if(!gut){falsch.add(w.id);q.splice(Math.min(3,q.length),0,{...t,a:t.a==='b'?'d':t.a,x:true})}
-  if(art==='neu'&&t.ende&&gut){S.b[w.id]=[1,tag()+1];heute();save()}
-  if(art==='wdh'&&!t.x){const s=stufe(w);const n=gut?Math.min(6,s+1):Math.max(1,s-2);S.b[w.id]=[n,tag()+(gut?PAUSE[n]:1)];heute();save()}};
- function ende(){$('bar').style.width='100%';const wdh=[...falsch].map(i=>byId.get(i)),f=faellig().length,n=neu().length;
-  $('inh').innerHTML=`<div class="mitte"><h1>${falsch.size?'Runde geschafft':'Fehlerfrei geschafft'}</h1><p style="margin-top:10px">${art==='neu'?'Die neuen Wörter kommen morgen zum ersten Mal wieder dran.':art==='wdh'?'Was du wusstest, kommt später wieder. Den Rest siehst du morgen.':'Freies Üben ändert deine Stufen nicht.'}</p>${wdh.length?`<p class="soft" style="margin-top:20px">Das war noch schwierig:</p><ul class="wl">${wdh.map(zeile).join('')}</ul>`:''}</div><div id="fuss">${art==='wdh'&&f?`<button class="big" id="m">Weiter wiederholen (${f})</button>`:n?`<button class="big" id="m">Noch eine Runde neue Wörter</button>`:''}<button class="line" id="e" style="margin-top:8px">Fertig</button></div>`;
-  $('e').onclick=zu;if($('m'))$('m').onclick=()=>art==='wdh'&&f?wieder():neuRunde()}
- function zeig(t){const w=t.w,a=t.a;if(a==='i')return vor(w);if(a==='b')return bau(t);
-  const nachDe=a!=='d',feld=nachDe?'de':'ro',u=new Set([w[feld]]),dis=[];
-  for(const v of [...mix(W.filter(v=>v.li===w.li)),...mix(W)]){if(dis.length===3)break;if(u.has(v[feld])||v.ro===w.ro)continue;u.add(v[feld]);dis.push(v)}
-  $('inh').innerHTML=`<p class="fr">${a==='h'?'Was hörst du?':nachDe?'Was heißt das?':'Wie heißt das auf Rumänisch?'}</p><div class="mitte"><div class="card">${a==='h'?`<div class="au">${tonKnopf(w)}</div>`:a==='r'?`<div class="ro" lang="ro">${esc(w.ro)}</div><div class="au">${tonKnopf(w)}</div>`:`<div class="ro">${esc(w.de)}</div>`}</div></div><div class="opt">${mix([w,...dis]).map(v=>`<button data-r="${v===w?1:''}" ${nachDe?'':'lang="ro"'}>${esc(v[feld])}</button>`).join('')}</div><div id="fuss" aria-live="polite"></div>`;
+  if(art==='neu'&&t.ende&&gut){S.b[w.id]=[1,tag()+1,tag()];heute();save()}
+  if(art==='wdh'&&!t.x){const s=stufe(w);const n=gut?Math.min(6,s+1):Math.max(1,s-2);S.b[w.id]=[n,tag()+(gut?PAUSE[n]:1),...S.b[w.id].slice(2)];heute()}
+  if(!t.x){const s=schwer(w)+(gut?-1:2);if(s>0)S.f[w.id]=Math.min(8,s);else delete S.f[w.id]}
+  if(art==='alle'&&!S.g.includes(w.id))S.g.push(w.id);
+  if(['alle','heute','frei'].includes(art)){heute();if(!gut&&S.b[w.id])S.b[w.id][1]=Math.min(S.b[w.id][1],tag()+1)}
+  save()};
+ function ende(){$('bar').style.width='100%';const wdh=[...falsch].map(i=>byId.get(i)),f=faellig().length,n=neu().length,o=offen().length,g=W.filter(stufe).length;
+  const T={neu:'Die neuen Wörter kommen morgen wieder dran. Übe sie heute ruhig noch ein paar Mal zwischendurch.',wdh:'Was du wusstest, kommt später wieder. Den Rest siehst du morgen.',heute:'Das kannst du heute beliebig oft wiederholen.',alle:o?`In diesem Durchgang ${o===1?'fehlt noch 1 Wort':`fehlen noch ${o} Wörter`}.`:`Du hast alle ${g} gelernten Wörter einmal geübt.`,frei:'Deine Stufen bleiben beim freien Üben gleich.'}[art];
+  const K=[];if(art==='wdh'&&f)K.push([`Weiter wiederholen (${f})`,wieder]);if(art==='alle')K.push([o?'Weiter üben':'Von vorne beginnen',alleUeben]);
+  if(art==='heute')K.push(['Noch einmal',heuteUeben]);if(art==='neu')K.push(['Wörter von heute üben',heuteUeben]);if(art==='neu'&&n)K.push(['Noch eine Runde neue Wörter',()=>neuRunde()]);
+  $('inh').innerHTML=`<div class="mitte"><h1>${falsch.size?'Runde geschafft':'Fehlerfrei geschafft'}</h1><p style="margin-top:10px">${T}</p>${wdh.length?`<p class="soft" style="margin-top:20px">Das war noch schwierig:</p><ul class="wl">${wdh.map(zeile).join('')}</ul>`:''}</div><div id="fuss">${K.map((x,i)=>`<button class="${i?'line':'big'}" data-k="${i}" style="margin-top:8px">${esc(x[0])}</button>`).join('')}<button class="line" id="e" style="margin-top:8px">Fertig</button></div>`;
+  $('e').onclick=zu;$('fuss').onclick=e=>{const b=e.target.closest('[data-k]');if(b)K[+b.dataset.k][1]()}}
+ function zeig(t){if(t.a==='h'&&!hatTon(t.w))t.a='r';const w=t.w,a=t.a;if(a==='i')return vor(w);if(a==='b')return bau(t);
+  const nachDe=a!=='d',feld=nachDe?'de':'ro',u=new Set([norm(w[feld])]),dis=[];
+  for(const v of [...mix(W.filter(v=>v.li===w.li)),...mix(W)]){if(dis.length===3)break;if(u.has(norm(v[feld]))||norm(v.ro)===norm(w.ro)||norm(v.de)===norm(w.de))continue;u.add(norm(v[feld]));dis.push(v)}
+  $('inh').innerHTML=`<p class="fr">${a==='h'?'Was hörst du?':nachDe?'Was heißt das?':'Wie heißt das auf Rumänisch?'}</p><div class="mitte"><div class="card">${a==='h'?`<div class="au">${tonKnopf(w)}</div>`:a==='r'?`<div class="ro" lang="ro">${esc(w.ro)}</div><div class="au">${tonKnopf(w)}</div>`:`<div class="ro">${esc(w.de)}</div>`}</div></div><div class="wahl zu"><button class="deck" id="deck"><b>Überleg zuerst</b>Tippe irgendwo, um die Antworten zu sehen</button><div class="opt">${mix([w,...dis]).map(v=>`<button data-r="${v===w?1:''}" ${nachDe?'':'lang="ro"'}>${esc(v[feld])}</button>`).join('')}</div></div><div id="fuss" aria-live="polite"></div>`;
   if(nachDe)auto(w.ro);
-  document.querySelector('.opt').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const gut=!!b.dataset.r;
+  /* Antworten erst nach einem Tipp zeigen; die kurze Sperre verhindert, dass ein Doppeltipp gleich etwas auswählt */
+  let offenSeit=0;const wahl=document.querySelector('.wahl');
+  $('inh').onclick=e=>{if(!e.target.isConnected||!wahl.isConnected||!wahl.classList.contains('zu')||e.target.closest('[data-ton]'))return;wahl.classList.remove('zu');$('deck').remove();offenSeit=performance.now()};
+  document.querySelector('.opt').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled||wahl.classList.contains('zu')||performance.now()-offenSeit<300)return;const gut=!!b.dataset.r;
    document.querySelectorAll('.opt button').forEach(o=>{o.disabled=true;if(o.dataset.r)o.classList.add('r')});if(!gut)b.classList.add('w');fuss(t,gut)}}
  function fuss(t,gut){const w=t.w;antwort(t,gut);if(!(gut&&t.a==='h'))auto(w.ro);
-  $('fuss').innerHTML=`<p class="fb ${gut?'g':'b'}">${gut?'Richtig!':'Noch nicht.'} <span lang="ro">${esc(w.ro)}</span> = ${esc(w.de)}</p><div style="display:flex;gap:10px"><button class="sp" style="width:54px;height:54px;flex:none" data-ton="${esc(w.ro)}" aria-label="Anhören">${ic('ton')}</button><button class="big" id="w">Weiter</button></div>`;
+  $('fuss').innerHTML=`<p class="fb ${gut?'g':'b'}">${gut?'Richtig!':'Noch nicht.'} <span lang="ro">${esc(w.ro)}</span> = ${esc(w.de)}</p><div style="display:flex;gap:10px">${hatTon(w)?`<button class="sp" style="width:54px;height:54px;flex:none" data-ton="${esc(w.ro)}" aria-label="Anhören">${ic('ton')}</button>`:''}<button class="big" id="w">Weiter</button></div>`;
   $('w').onclick=weiter;$('w').focus({preventScroll:true});$('fuss').scrollIntoView({block:'end'})}
  function vor(w){$('inh').innerHTML=`<p class="fr">Neues Wort</p><div class="mitte"><div class="card"><div class="ro" lang="ro">${esc(w.ro)}</div><div class="lt">${esc(w.lt)}</div><div class="de">${esc(w.de)}</div><div class="au">${tonKnopf(w)}</div>${w.n?`<p class="tipp" style="display:inline-block;margin-top:22px">${esc(w.n)}</p>`:''}${S.stumm?'':'<p class="soft" style="margin-top:20px">Hör zu und sprich es laut nach.</p>'}</div></div><div id="fuss"><button class="big" id="w">Weiter</button></div>`;
   auto(w.ro);$('w').onclick=()=>{fertig++;weiter()}}
@@ -286,12 +363,12 @@ function runde(q,art){auf();$('bar').parentNode.style.visibility='';const ich=ru
  weiter()}
 
 /* Nachsprechen */
-let spL='gelernt',spQ=[],spW,rek,strom,eig,recNr=0;
-function spWahl(){const g=W.some(stufe);if(!g&&spL==='gelernt')spL=0;
- $('spWahl').innerHTML=(g?`<button data-s="gelernt" aria-pressed="${spL==='gelernt'}">Gelernte Wörter</button>`:'')+LEKTIONEN.map((l,i)=>`<button data-s="${i}" aria-pressed="${spL===i}">${esc(l.t)}</button>`).join('')}
+let spL='gelernt',spW,rek,strom,eig,recNr=0;
+function spWahl(){const g=W.some(stufe);if(spL===EI&&!LEKTIONEN[EI].w.length)spL='gelernt';if(!g&&spL==='gelernt')spL=0;
+ $('spWahl').innerHTML=(g?`<button data-s="gelernt" aria-pressed="${spL==='gelernt'}">Gelernte Wörter</button>`:'')+LEKTIONEN.map((l,i)=>!l.w.length?'':`<button data-s="${i}" aria-pressed="${spL===i}">${esc(l.t)}</button>`).join('')}
 function spNeu(ton){recAus();if(eig){URL.revokeObjectURL(eig);eig=null}
  if(!spQ.length)spQ=spL==='gelernt'?mix(W.filter(stufe)):W.filter(w=>w.li===spL);
- spW=spQ.shift();$('spRo').textContent=spW.ro;$('spLt').textContent=spW.lt;$('spDe').textContent=spW.de;$('spAu').innerHTML=tonKnopf(spW);$('cmp').disabled=true;$('recT').textContent='Tippen und nachsprechen';if(ton)auto(spW.ro)}
+ spW=spQ.shift();$('spRo').textContent=spW.ro;$('spLt').textContent=spW.lt||spW.n||'';$('spDe').textContent=spW.de;$('spAu').innerHTML=tonKnopf(spW);$('cmp').disabled=true;$('recT').textContent='Tippen und nachsprechen';if(ton)auto(spW.ro)}
 $('spWahl').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;spL=b.dataset.s==='gelernt'?'gelernt':+b.dataset.s;spQ=[];spWahl();spNeu(true)};
 $('spN').onclick=()=>spNeu(true);
 const recBild=on=>{$('rec').classList.toggle('on',on);$('rec').innerHTML=ic(on?'stop':'mic');$('rec').setAttribute('aria-label',on?'Aufnahme beenden':'Aufnahme starten')};
@@ -308,28 +385,51 @@ $('rec').onclick=async()=>{
   r.start();recBild(true);$('recT').textContent='Sprich jetzt, dann noch einmal tippen';
   setTimeout(()=>{if(rek===r&&r.state==='recording')r.stop()},6000)
  }catch(e){if(nr!==recNr)return;recAus();$('recT').textContent=window.top!==window?'In dieser Vorschau ist das Mikrofon gesperrt. In der installierten App funktioniert es.':'Kein Zugriff auf das Mikrofon. Bitte erlaube es in den Einstellungen des Browsers.'}};
-$('cmp').onclick=async()=>{const w=spW,u=eig;$('recT').textContent='Zuerst das Original …';if(!await play(w.ro)||spW!==w||eig!==u)return;$('recT').textContent='… und jetzt du';if(await abspielen(u))$('recT').textContent='Noch einmal? Tippe auf das Mikrofon.'};
+$('cmp').onclick=async()=>{const w=spW,u=eig;$('recT').textContent='Zuerst das Original …';if(hatTon(w)&&!await play(w.ro)||spW!==w||eig!==u)return;$('recT').textContent='… und jetzt du';if(await abspielen(u))$('recT').textContent='Noch einmal? Tippe auf das Mikrofon.'};
 
 /* Wörterliste */
 const norm=s=>s.toLowerCase().replace(/ß/g,'ss').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const POL='Polizei: ';let flt='alle';
-const imFilter=w=>flt==='alle'||(flt==='polizei'?LEKTIONEN[w.li].t.startsWith(POL):w.li===+flt);
-function suche(){const lk=LEKTIONEN.map((l,i)=>[i,l.t]);
- $('flt').innerHTML=[['alle','Alle'],['polizei','Polizei'],...lk.filter(l=>l[1].startsWith(POL)).map(([i,t])=>[i,t.slice(POL.length)]),...lk.filter(l=>!l[1].startsWith(POL))].map(([i,t])=>`<button data-f="${i}" aria-pressed="${String(i)===flt}">${esc(t)}</button>`).join('');
- const q=norm($('such').value.trim()),r=W.filter(w=>imFilter(w)&&(!q||norm(w.ro).includes(q)||norm(w.de).includes(q)));$('suchN').textContent=r.length?`${r.length} ${wort(r.length)}`:flt==='alle'?'Dieses Wort ist noch nicht in der App.':'Hier nicht gefunden. Versuch es unter „Alle“.';$('wl').innerHTML=r.map(zeile).join('')}
+const imFilter=w=>flt==='alle'||(flt==='schwer'?schwer(w)>0:flt==='polizei'?LEKTIONEN[w.li].t.startsWith(POL):w.li===+flt);
+function suche(){const lk=LEKTIONEN.slice(0,EI).map((l,i)=>[i,l.t]);if(flt===String(EI)&&!S.e.length)flt='alle';
+ $('flt').innerHTML=[['alle','Alle'],...(W.some(schwer)||flt==='schwer'?[['schwer','Schwierige']]:[]),...(S.e.length?[[EI,'Eigene']]:[]),['polizei','Polizei'],...lk.filter(l=>l[1].startsWith(POL)).map(([i,t])=>[i,t.slice(POL.length)]),...lk.filter(l=>!l[1].startsWith(POL))].map(([i,t])=>`<button data-f="${i}" aria-pressed="${String(i)===flt}">${esc(t)}</button>`).join('');
+ const q=norm($('such').value.trim()),r=W.filter(w=>imFilter(w)&&(!q||norm(w.ro).includes(q)||norm(w.de).includes(q)));$('suchN').textContent=r.length?`${r.length} ${wort(r.length)}`:flt==='alle'?'Dieses Wort ist noch nicht in der App. Du kannst es oben selbst hinzufügen.':'Hier nicht gefunden. Versuch es unter „Alle“.';$('wl').innerHTML=r.map(zeile).join('')}
 $('such').oninput=suche;
 $('flt').onclick=e=>{const b=e.target.closest('[data-f]');if(b){const x=$('flt').scrollLeft;flt=b.dataset.f;suche();$('flt').scrollLeft=x}};
 const grossZu=()=>{$('gross').hidden=true;ruhe()};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-zeig]');if(!b)return;const w=byId.get(b.dataset.zeig);
- $('gross').innerHTML=`<button class="x" id="gzu" aria-label="Schließen">${ic('x')}</button><div class="m"><div class="ro" lang="ro">${esc(w.ro)}</div><div class="au">${tonKnopf(w)}</div><p class="soft" style="margin-top:24px">${esc(w.lt)}<br>${esc(w.de)}</p></div>`;$('gross').hidden=false;$('gzu').onclick=grossZu;$('gzu').focus()});
+ $('gross').innerHTML=`<button class="x" id="gzu" aria-label="Schließen">${ic('x')}</button><div class="m"><div class="ro" lang="ro">${esc(w.ro)}</div><div class="au">${tonKnopf(w)}</div><p class="soft" style="margin-top:24px">${w.lt?esc(w.lt)+'<br>':''}${esc(w.de)}${w.eigen&&w.n?'<br>'+esc(w.n):''}</p>${w.eigen?'<button class="line" id="gbe" style="margin-top:28px">Bearbeiten</button>':''}</div>`;$('gross').hidden=false;$('gzu').onclick=grossZu;if(w.eigen)$('gbe').onclick=()=>{grossZu();bearbeiten(w)};$('gzu').focus()});
+
+/* Eigene Wörter */
+let edW=null,edVon=null;
+function bearbeiten(w){edVon=document.activeElement;edW=w||null;$('edH').textContent=w?'Wort bearbeiten':'Eigenes Wort';$('edRo').value=w?.ro||'';$('edDe').value=w?.de||'';$('edN').value=w?.n||'';$('edT').textContent='';$('edW').hidden=!!w;$('edL').hidden=!w;$('edL').textContent='Wort löschen';$('edL').dataset.j='';$('edit').hidden=false;$('edit').scrollTop=0;$('edRo').focus()}
+function edZu(){$('edit').hidden=true;if(edVon?.isConnected)edVon.focus({preventScroll:true})}
+function edNeu(){aufbau();save();start();if(!$('woerter').hidden)suche();if($('inh').dataset.l===String(EI)&&!$('ueb').hidden){if(S.e.length)lektion(EI);else zu()}}
+function edSpeichern(){const sauber=i=>$(i).value.normalize('NFC').replace(/\s+/g,' ').trim(),ro=sauber('edRo').replace(/ş/g,'ș').replace(/Ş/g,'Ș').replace(/ţ/g,'ț').replace(/Ţ/g,'Ț'),de=sauber('edDe'),n=sauber('edN'),T=t=>{$('edT').style.color='var(--red)';$('edT').textContent=t;return false};
+ if(!/\p{L}/u.test(ro)){$('edRo').focus();return T('Bitte gib das rumänische Wort ein.')}
+ if(!/\p{L}|\d/u.test(de)){$('edDe').focus();return T('Bitte gib die deutsche Bedeutung ein.')}
+ const kl=s=>s.toLowerCase();if(W.some(w=>w.id!==edW?.id&&kl(w.ro)===kl(ro)&&kl(w.de)===kl(de)))return T('Dieses Wort gibt es in der App schon.');
+ if(edW){const x=S.e.find(x=>x.id===edW.id);if(x)Object.assign(x,{ro,de,n})}else S.e.push({id:'e:'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),ro,de,n});
+ edNeu();return ro}
+$('edX').innerHTML=ic('x');$('edX').onclick=edZu;$('plus').onclick=()=>bearbeiten();
+$('edB').innerHTML=[...'ăâîșț'].map(c=>`<button type="button" lang="ro">${c}</button>`).join('');
+$('edB').onpointerdown=e=>e.preventDefault();
+$('edB').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=$('edRo');i.setRangeText(b.textContent,i.selectionStart,i.selectionEnd,'end');i.focus()};
+$('edF').onsubmit=e=>{e.preventDefault();if(edSpeichern())edZu()};
+$('edF').oninput=()=>{$('edT').textContent=''};
+$('edW').onclick=()=>{const ro=edSpeichern();if(!ro)return;for(const i of['edRo','edDe','edN'])$(i).value='';$('edT').style.color='var(--ok)';$('edT').textContent=`„${ro}“ ist gespeichert.`;$('edRo').focus()};
+$('edL').onclick=()=>{const b=$('edL');if(!b.dataset.j){b.dataset.j='1';b.textContent='Wirklich löschen? Noch einmal tippen';return}const i=edW.id;S.e=S.e.filter(x=>x.id!==i);delete S.b[i];delete S.f[i];S.g=S.g.filter(x=>x!==i);edZu();edNeu()};
 
 /* Hilfe */
 $('reg').innerHTML=[['ă','kurzes, dumpfes e wie am Ende von „bitte“. Lautschrift: ə','casă|o casă'],['â, î','Zunge wie bei „u“, Lippen breit wie bei „i“. Lautschrift: î','pâine'],['ș','sch wie in „Schule“','și'],['ț','ts wie das z in „Zug“','soț'],['ce, ci','tsche, tschi','cinci'],['ge, gi','dsche, dschi','o geantă'],['che, chi','ke, ki','o cheie'],['j','weiches sch wie in „Journal“. Lautschrift: zh','joi'],['z','summendes s wie bei einer Biene. Lautschrift: z','zi'],['s','immer scharf wie in „Bus“','soare'],['v','w wie in „Wasser“','vin'],['-i','am Wortende nur gehaucht, fast stumm. Lautschrift: ⁱ','luni'],['r','mit der Zungenspitze gerollt','repede']].map(([b,t,x])=>{const r=x.split('|').pop();return`<div><b>${b}</b><span>${t}<small lang="ro">${esc(r)}</small></span><button class="sp" data-ton="${esc(r)}" aria-label="${esc(r)} anhören">${ic('ton')}</button></div>`}).join('');
 function hilfe(){$('ver').textContent=VERSION;$('proR').innerHTML=[3,5,8].map(n=>`<button class="${S.pro===n?'big':'line'}" style="margin:0" aria-pressed="${S.pro===n}" data-n="${n}">${n}</button>`).join('');$('reset').textContent='Fortschritt löschen';$('reset').dataset.j=''}
 $('proR').onclick=e=>{const b=e.target.closest('[data-n]');if(b){S.pro=+b.dataset.n;save();hilfe()}};
 $('sich').onclick=async()=>{let s='';new TextEncoder().encode(JSON.stringify(S)).forEach(b=>s+=String.fromCharCode(b));const c='RO1:'+btoa(s);try{await navigator.clipboard.writeText(c);$('sichT').textContent='Der Code ist kopiert.'}catch(e){$('code').value=c;$('code').select();$('sichT').textContent='Bitte den markierten Code selbst kopieren.'}};
-$('ein').onclick=()=>{try{const c=$('code').value.replace(/\s/g,'');if(!c.startsWith('RO1:'))throw 0;const o=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(c.slice(4)),x=>x.charCodeAt(0))));S=pruef(o);save();$('code').value='';$('sichT').textContent=`Eingespielt: ${W.filter(stufe).length} gelernte Wörter.`;start();navi();hilfe()}catch(e){$('sichT').textContent='Das ist kein gültiger Sicherungscode. Dein Fortschritt ist unverändert.'}};
-$('reset').onclick=()=>{const r=$('reset');if(!r.dataset.j){r.dataset.j='1';r.textContent='Wirklich alles löschen? Noch einmal tippen';return}const st=S.stumm;S=leer();S.stumm=st;save();start();hilfe();r.textContent='Gelöscht'};
+$('ein').onclick=()=>{try{const c=$('code').value.replace(/\s/g,'');if(!c.startsWith('RO1:'))throw 0;const o=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(c.slice(4)),x=>x.charCodeAt(0))));const alt=S;S=pruef(o);
+ /* Eigene Wörter, die nur auf diesem Gerät sind, bleiben erhalten */
+ for(const x of alt.e)if(!S.e.some(y=>y.id===x.id||y.ro===x.ro&&y.de===x.de)){S.e.push(x);if(alt.b[x.id])S.b[x.id]=alt.b[x.id];if(alt.f[x.id])S.f[x.id]=alt.f[x.id]}
+ aufbau();save();$('code').value='';$('sichT').textContent=`Eingespielt: ${W.filter(stufe).length} gelernte Wörter.`;start();navi();hilfe()}catch(e){$('sichT').textContent='Das ist kein gültiger Sicherungscode. Dein Fortschritt ist unverändert.'}};
+$('reset').onclick=()=>{const r=$('reset');if(!r.dataset.j){r.dataset.j='1';r.textContent='Wirklich alles löschen? Noch einmal tippen';return}const {stumm,e}=S;S={...leer(),stumm,e};aufbau();save();start();hilfe();r.textContent='Gelöscht'};
 
 /* Navigation */
 let tab='lernen';
