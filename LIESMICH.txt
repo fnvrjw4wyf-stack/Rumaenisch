@@ -1,0 +1,16 @@
+Rumänisch lernen, Version 1.1.0
+
+AUF DEN WEBSPACE
+1. ZIP entpacken und alle Dateien in einen eigenen Ordner hochladen, z. B. /rumaenisch/
+2. Die Adresse muss mit https:// beginnen. Sonst gehen Mikrofon und Offline-Betrieb nicht.
+
+AUF DAS IPHONE
+1. Adresse in Safari öffnen.
+2. Teilen > Zum Home-Bildschirm.
+3. App einmal mit Internet öffnen. Danach läuft sie offline.
+4. Beim ersten Nachsprechen den Zugriff auf das Mikrofon erlauben.
+
+Der Fortschritt liegt nur auf dem Gerät. Unter "Hilfe" kannst du ihn als Code sichern.
+
+UPDATE
+Alle Dateien überschreiben, App zweimal öffnen. Der Fortschritt bleibt erhalten.
